@@ -1,0 +1,28 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "rockchip,rk3399";
+
+    fragment@0 {
+        target = <&spi1>;
+        __overlay__ {
+            status = "okay";
+            #address-cells = <1>;
+            #size-cells = <0>;
+
+            /* Reroute Chip Select 0 to Pin 26 (GPIO4_C5) */
+            num-cs = <1>;
+            cs-gpios = <&gpio4 21 1>;
+
+            /* Keep the TPM at reg=0, the kernel will route it to Pin 26 */
+            spidev@0 {
+                compatible = "tcg,tpm_tis-spi";
+                reg = <0>;
+                /* 10000000 (10MHz) is the max as per documentation */
+                spi-max-frequency = <1000000>;
+                status = "okay";
+            };
+        };
+    };
+};
