@@ -4,7 +4,20 @@
 / {
     compatible = "rockchip,rk3399";
 
+    /*
+     * GPIO4_C5 (pin 149) is also used by the SPDIF controller pinctrl group
+     * (spdif-bus). When the SPDIF driver probes after the TPM, it reclaims the
+     * pin mux, silently breaking SPI chip-select. Disabling SPDIF keeps the pin
+     * in GPIO mode so the SPI CS works correctly.
+     */
     fragment@0 {
+        target = <&spdif>;
+        __overlay__ {
+            status = "disabled";
+        };
+    };
+
+    fragment@1 {
         target = <&spi1>;
         __overlay__ {
             status = "okay";
@@ -16,7 +29,7 @@
             cs-gpios = <&gpio4 21 1>;
 
             /* Keep the TPM at reg=0, the kernel will route it to Pin 26 */
-            spidev@0 {
+            tpm@0 {
                 compatible = "tcg,tpm_tis-spi";
                 reg = <0>;
                 /* 10000000 (10MHz) is the max as per documentation */
