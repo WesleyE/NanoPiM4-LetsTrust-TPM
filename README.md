@@ -19,16 +19,16 @@ cd ./build
 
 ### 1.2 Configure the kernel
 
-`./compile.sh BOARD=nanopim4 BRANCH=current kernel-config`
+`./compile.sh BOARD=nanopim4 BRANCH=current KERNEL_GIT=shallow kernel-config`
 
 Change this in the menuconfig
 
 ```
 Device Drivers
   --> Character devices
-    --> TPM Hardware Support
-      [*] TPM Hardware Support                                    (CONFIG_TCG_TPM)
-      [*] TPM Interface Specification 1.3 / TPM 2.0 FIFO - SPI  (CONFIG_TCG_TIS_SPI)
+    --> [*] Hardware random number generator core support           (CONFIG_HW_RANDOM_TPM)
+    --> [*] TPM Hardware Support                                    (CONFIG_TCG_TPM)
+      --> [*] TPM Interface Specification 1.3 / TPM 2.0 FIFO - SPI  (CONFIG_TCG_TIS_SPI)
 ```
 
 Set both to `[*]` (built-in, press Y). Save and exit.
@@ -36,7 +36,7 @@ Set both to `[*]` (built-in, press Y). Save and exit.
 ### 1.3 Build the kernel
 
 ```sh
-./compile.sh BOARD=nanopim4 BRANCH=current kernel
+./compile.sh BOARD=nanopim4 BRANCH=current KERNEL_GIT=shallow kernel
 ```
 
 Output `.deb` will be in `~/build/output/debs/`.
